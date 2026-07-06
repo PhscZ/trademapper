@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trade Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div id="viewport" class="viewport">
+  <div id="parchment-base" class="parchment-base"></div>
+  <div id="grid-layer" class="grid-layer"></div>
+  <div id="world" class="world">
+    <svg id="trade-lines-layer" class="trade-lines-layer"></svg>
+    <!-- city pins injected here -->
+  </div>
+</div>
+
+<div class="zoom-controls">
+  <button class="btn zoom-btn" id="zoom-in" title="Zoom in">+</button>
+  <button class="btn zoom-btn" id="zoom-reset" title="Reset view">&#9678;</button>
+  <button class="btn zoom-btn" id="zoom-out" title="Zoom out">&minus;</button>
+</div>
+
+<div class="radius-control">
+  <label for="sell-radius-input">Sell radius</label>
+  <input type="number" id="sell-radius-input" min="50" step="50" value="600">
+</div>
+
+<!-- New city naming dialog (native <dialog>: browser handles centering,
+     backdrop and scrolling, so we don't have to fight it with custom CSS) -->
+<dialog id="new-city-modal" class="app-dialog small-dialog">
+  <form method="dialog" class="dialog-form" id="new-city-form">
+    <h2>Name this settlement</h2>
+    <input id="new-city-name" type="text" maxlength="40" placeholder="e.g. Orth" autocomplete="off">
+    <div class="dialog-actions">
+      <button type="button" class="btn ghost" id="new-city-cancel">Cancel</button>
+      <button type="submit" class="btn primary" id="new-city-confirm">Found City</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- City detail / trade dialog -->
+<dialog id="city-modal" class="app-dialog city-dialog">
+  <div class="city-modal-header">
+    <input id="city-name-input" type="text" maxlength="40" class="city-name-input">
+    <button class="btn danger small" id="delete-city-btn" title="Remove this city" type="button">Delete City</button>
+    <button class="btn ghost small" id="close-city-modal" type="button">&times;</button>
+  </div>
+
+  <div class="ledger-split">
+    <section class="ledger-col buy-col">
+      <h3>Buy Here</h3>
+      <ul id="buy-list" class="item-list"></ul>
+      <form id="buy-form" class="item-form">
+        <input type="text" placeholder="Good" class="item-name-input" maxlength="30" required>
+        <input type="text" placeholder="Price (opt.)" class="item-price-input" maxlength="20">
+        <button type="submit" class="btn primary small">Add</button>
+      </form>
+    </section>
+
+    <div class="ledger-divider" aria-hidden="true"></div>
+
+    <section class="ledger-col sell-col">
+      <h3>Sell Here</h3>
+      <ul id="sell-list" class="item-list"></ul>
+      <form id="sell-form" class="item-form">
+        <input type="text" placeholder="Good" class="item-name-input" maxlength="30" required>
+        <input type="text" placeholder="Price (opt.)" class="item-price-input" maxlength="20">
+        <button type="submit" class="btn primary small">Add</button>
+      </form>
+    </section>
+  </div>
+</dialog>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
