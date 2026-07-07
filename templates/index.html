@@ -15,14 +15,24 @@
   <div id="grid-layer" class="grid-layer"></div>
   <div id="world" class="world">
     <svg id="trade-lines-layer" class="trade-lines-layer"></svg>
-    <!-- city pins injected here -->
+    <svg id="trade-text-layer" class="trade-text-layer"></svg>
   </div>
 </div>
 
 <div class="zoom-controls">
-  <button class="btn zoom-btn" id="zoom-in" title="Zoom in">+</button>
-  <button class="btn zoom-btn" id="zoom-reset" title="Reset view">&#9678;</button>
-  <button class="btn zoom-btn" id="zoom-out" title="Zoom out">&minus;</button>
+  <div class="global-routes-panel" title="Show top profitable routes globally">
+    <button type="button" class="btn small" id="toggle-global-routes">Top Profit</button>
+    <button type="button" class="btn small" id="toggle-global-pct">Top % Gain</button>
+    <input type="number" id="global-routes-count" value="5" min="1" max="50">
+  </div>
+  
+
+  <div class="zoom-buttons-grid">
+    <button class="btn zoom-btn" id="zoom-out" title="Zoom out">&minus;</button>
+    <button class="btn zoom-btn" id="zoom-in" title="Zoom in">+</button>
+    <button class="btn zoom-btn" id="zoom-reset" title="Reset view">&#9678;</button>
+    <button class="btn zoom-btn" id="toggle-city-menus" title="Toggle city buy/sell menus">&#9776;</button>
+  </div>
 </div>
 
 <div class="radius-control">
